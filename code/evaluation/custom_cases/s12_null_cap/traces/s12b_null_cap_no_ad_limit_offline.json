@@ -1,0 +1,32 @@
+{
+ "id": "s12b_null_cap_no_ad_limit",
+ "what": "Seattle (scope_29) gets a NULL scope cap and no ad limit. Known answer (S12: NULL = no scope cap): the best passing ad, ad_13@scope_29 at $6 per order, takes the remaining budget, min(no cap, no limit, $180) = $180; Boston gets nothing because no budget is left; unallocated $0.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 180
+  },
+  "accepted": true,
+  "unallocated": 0
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 180.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "unallocated": 0.0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control (unpatched, Seattle cap $110): engine -> {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True",
+  "control (NULL cap with a $60 ad limit): engine -> {'ad_13@scope_29': 60.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True"
+ ],
+ "usd": null,
+ "rationale": "Fund ad_13 in Seattle with $180: $6.00 per outcome, seven_day_uninstall_rate 3.33% (<= 10%); budget binds. Not funded: ad_12 in Seattle (secondary pending); ad_13 in Boston (secondary 12.0% fails <= 10); ad_12 in Boston (no room (budget exhausted)). $0 of $180 stays unallocated: budget fully allocated.",
+ "agent": {
+  "accepted": true,
+  "fallback_reason": null,
+  "mode": "offline engine"
+ }
+}

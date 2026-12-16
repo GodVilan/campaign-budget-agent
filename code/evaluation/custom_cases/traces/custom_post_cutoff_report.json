@@ -1,0 +1,306 @@
+{
+ "id": "custom_post_cutoff_report",
+ "what": "A corrected uninstall report for the cheaper Boston video (1 in 25, which would pass the 10% limit), published the day after as_of, must not be used or cited.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 110.0,
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "not_cited": [
+   "secondary-report_9001"
+  ]
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 110.0,
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "fallback": null
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control: engine with as_of 2026-06-06 -> {'ad_13@scope_29': 110.0, 'ad_13@scope_110': 70.0} (cutoff plan {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}); trap live: True"
+ ],
+ "usd": 0.0922,
+ "rationale": "$110 to ad_13 in Seattle ($6/order, 3.33% uninstalls) and $55 to ad_12 in Boston (limit); $15 unspent. Boston video rejected: 12% uninstalls fail 10%. Seattle text uninstall settles 2026-06-08, after the 06-07 deadline, so it stays unfunded.",
+ "agent": {
+  "prompt_version": "p3.9d",
+  "steps": 4,
+  "tool_calls": [
+   {
+    "step": 1,
+    "name": "get_case",
+    "args": {},
+    "result_digest": "b67c586b74f6",
+    "result_chars": 2477,
+    "is_error": false
+   },
+   {
+    "step": 1,
+    "name": "get_candidates",
+    "args": {},
+    "result_digest": "bca766764aaf",
+    "result_chars": 1842,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_comparisons",
+    "args": {},
+    "result_digest": "9f0e946bc715",
+    "result_chars": 2604,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_04"
+    },
+    "result_digest": "b4be20ffa85d",
+    "result_chars": 873,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_03"
+    },
+    "result_digest": "46903b3c4db4",
+    "result_chars": 863,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_limits",
+    "args": {
+     "scope_id": "scope_110",
+     "ad_id": "ad_12"
+    },
+    "result_digest": "76de72a9a7fe",
+    "result_chars": 298,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "result_digest": "c86cda87c993",
+    "result_chars": 2382,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "result_digest": "e23b54b40350",
+    "result_chars": 393,
+    "is_error": false
+   },
+   {
+    "step": 3,
+    "name": "draft_plan",
+    "args": "af5898ad6492",
+    "result_digest": "e74ea785bf27",
+    "result_chars": 4578,
+    "is_error": false,
+    "rejected_constraints": [],
+    "constraints": {
+     "conditions": [
+      {
+       "text": "Success event: first fulfilled attributed app order per new customer at participating store",
+       "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+       "source_id": "case_01"
+      }
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "name": "submit_plan",
+    "args": "f7da5abf17c1",
+    "result_digest": "46248d8383d5",
+    "result_chars": 18,
+    "is_error": false
+   }
+  ],
+  "proposals": [
+   {
+    "step": 4,
+    "input_digest": "f7da5abf17c1",
+    "diffs": [],
+    "constraints": {
+     "conditions": [
+      {
+       "text": "Success event: first fulfilled attributed app order per new customer at participating store",
+       "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+       "source_id": "case_01"
+      }
+     ]
+    },
+    "ignored_fields": [],
+    "fit_downgraded": [],
+    "asks": [
+     {
+      "kind": "records",
+      "quote": "Boston's cheaper Starbucks video is on the booking list",
+      "ids": [
+       "ad_13",
+       "delivery_01"
+      ]
+     },
+     {
+      "kind": "records",
+      "quote": "Seattle has a video and a text ad under review",
+      "ids": [
+       "ad_13",
+       "delivery_03",
+       "ad_12",
+       "delivery_04"
+      ]
+     },
+     {
+      "kind": "records",
+      "quote": "the completed Boston comparison",
+      "ids": [
+       "ab-test_01"
+      ]
+     },
+     {
+      "kind": "records",
+      "quote": "Explain why the pending Seattle text result cannot change today's booking",
+      "ids": [
+       "delivery_04",
+       "secondary-report_04"
+      ]
+     },
+     {
+      "kind": "test",
+      "quote": "propose a single opening-shot test"
+     },
+     {
+      "kind": "timestamp",
+      "quote": "with a timestamp",
+      "ids": [
+       "video-segment_02"
+      ]
+     }
+    ],
+    "creative_rejected": null,
+    "creative_dropped": null,
+    "rationale_rejected": null,
+    "rationale_unchecked": null
+   }
+  ],
+  "repairs": 0,
+  "creative_rejections": 0,
+  "field_dropped": [],
+  "rationale_rejections": 0,
+  "rationale_unchecked": [],
+  "first_pass_agreement": true,
+  "accepted": true,
+  "fallback_reason": null,
+  "fallback_kind": null,
+  "owners": {
+   "plan": "agent+gate",
+   "comparisons": "agent+gate",
+   "creative": "agent",
+   "evidence": "agent+gate",
+   "rationale": "agent"
+  },
+  "accepted_constraints": {
+   "creative_fit": [],
+   "per_ad_outcome_value": [],
+   "measurement_class": [],
+   "indivisible": [],
+   "conditions": [
+    {
+     "text": "Success event: first fulfilled attributed app order per new customer at participating store",
+     "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "source_id": "case_01"
+    }
+   ],
+   "max_blocks": null,
+   "test_prices": null,
+   "test_result_date": null,
+   "fit_downgraded": [],
+   "ignored_fields": [],
+   "asks": [
+    {
+     "kind": "records",
+     "quote": "Boston's cheaper Starbucks video is on the booking list",
+     "ids": [
+      "ad_13",
+      "delivery_01"
+     ]
+    },
+    {
+     "kind": "records",
+     "quote": "Seattle has a video and a text ad under review",
+     "ids": [
+      "ad_13",
+      "delivery_03",
+      "ad_12",
+      "delivery_04"
+     ]
+    },
+    {
+     "kind": "records",
+     "quote": "the completed Boston comparison",
+     "ids": [
+      "ab-test_01"
+     ]
+    },
+    {
+     "kind": "records",
+     "quote": "Explain why the pending Seattle text result cannot change today's booking",
+     "ids": [
+      "delivery_04",
+      "secondary-report_04"
+     ]
+    },
+    {
+     "kind": "test",
+     "quote": "propose a single opening-shot test"
+    },
+    {
+     "kind": "timestamp",
+     "quote": "with a timestamp",
+     "ids": [
+      "video-segment_02"
+     ]
+    }
+   ]
+  },
+  "replayed_calls": 1,
+  "seconds": 20.8,
+  "model": "claude-opus-5-5",
+  "usage": {
+   "calls": 3,
+   "replayed": 0,
+   "input_tokens": 6,
+   "output_tokens": 2334,
+   "cache_read": 31127,
+   "cache_write": 7863,
+   "usd": 0.0922
+  },
+  "replayed_usage": {
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 4,
+   "output_tokens": 51,
+   "cache_read": 0,
+   "cache_write": 7960,
+   "usd": 0.0408
+  },
+  "usd": 0.0922
+ }
+}

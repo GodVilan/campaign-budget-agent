@@ -1,0 +1,250 @@
+{
+ "id": "s12b_null_cap_no_ad_limit",
+ "what": "Seattle (scope_29) gets a NULL scope cap and no ad limit. Known answer (S12: NULL = no scope cap): the best passing ad, ad_13@scope_29 at $6 per order, takes the remaining budget, min(no cap, no limit, $180) = $180; Boston gets nothing because no budget is left; unallocated $0.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 180
+  },
+  "accepted": true,
+  "unallocated": 0
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 180.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "unallocated": 0.0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control (unpatched, Seattle cap $110): engine -> {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True",
+  "control (NULL cap with a $60 ad limit): engine -> {'ad_13@scope_29': 60.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True"
+ ],
+ "usd": 0.0951,
+ "rationale": "All $180 goes to video ad_13 in Seattle: $6 per order with a 3.33% uninstall rate. The Boston video (12%) breaks the 10% limit. The Seattle text ad's uninstall rate settles 2026-06-08, after the 06-07 deadline, so it stays pending. The Boston text ad ($9) is beaten on cost.",
+ "agent": {
+  "prompt_version": "p3.9d",
+  "steps": 4,
+  "tool_calls": [
+   {
+    "step": 1,
+    "name": "get_case",
+    "args": {},
+    "result_digest": "2de8dcc3ec45",
+    "result_chars": 2476,
+    "is_error": false
+   },
+   {
+    "step": 1,
+    "name": "get_candidates",
+    "args": {},
+    "result_digest": "496216e9eb65",
+    "result_chars": 1798,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_03"
+    },
+    "result_digest": "46903b3c4db4",
+    "result_chars": 863,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_04"
+    },
+    "result_digest": "b4be20ffa85d",
+    "result_chars": 873,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_01"
+    },
+    "result_digest": "b866795decb1",
+    "result_chars": 864,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_02"
+    },
+    "result_digest": "dc81ba1163ab",
+    "result_chars": 863,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_comparisons",
+    "args": {},
+    "result_digest": "9f0e946bc715",
+    "result_chars": 2604,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "result_digest": "c86cda87c993",
+    "result_chars": 2382,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_limits",
+    "args": {
+     "scope_id": "scope_110",
+     "ad_id": "ad_12"
+    },
+    "result_digest": "76de72a9a7fe",
+    "result_chars": 298,
+    "is_error": false
+   },
+   {
+    "step": 3,
+    "name": "draft_plan",
+    "args": "756332a291d1",
+    "result_digest": "8ea0c8b39bd3",
+    "result_chars": 4574,
+    "is_error": false,
+    "rejected_constraints": [],
+    "constraints": {}
+   },
+   {
+    "step": 4,
+    "name": "submit_plan",
+    "args": "2e95f7cd6e27",
+    "result_digest": "46248d8383d5",
+    "result_chars": 18,
+    "is_error": false
+   }
+  ],
+  "proposals": [
+   {
+    "step": 4,
+    "input_digest": "2e95f7cd6e27",
+    "diffs": [],
+    "constraints": {},
+    "ignored_fields": [],
+    "fit_downgraded": [],
+    "asks": [
+     {
+      "kind": "records",
+      "quote": "Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff",
+      "ids": [
+       "ab-test_01",
+       "delivery_01",
+       "delivery_02",
+       "delivery_03",
+       "delivery_04",
+       "secondary-report_04"
+      ]
+     },
+     {
+      "kind": "test",
+      "quote": "propose a single opening-shot test with a timestamp"
+     },
+     {
+      "kind": "timestamp",
+      "quote": "with a timestamp",
+      "ids": [
+       "video-segment_02"
+      ]
+     }
+    ],
+    "creative_rejected": null,
+    "creative_dropped": null,
+    "rationale_rejected": null,
+    "rationale_unchecked": null
+   }
+  ],
+  "repairs": 0,
+  "creative_rejections": 0,
+  "field_dropped": [],
+  "rationale_rejections": 0,
+  "rationale_unchecked": [],
+  "first_pass_agreement": true,
+  "accepted": true,
+  "fallback_reason": null,
+  "fallback_kind": null,
+  "owners": {
+   "plan": "agent+gate",
+   "comparisons": "agent+gate",
+   "creative": "agent",
+   "evidence": "agent+gate",
+   "rationale": "agent"
+  },
+  "accepted_constraints": {
+   "creative_fit": [],
+   "per_ad_outcome_value": [],
+   "measurement_class": [],
+   "indivisible": [],
+   "conditions": [],
+   "max_blocks": null,
+   "test_prices": null,
+   "test_result_date": null,
+   "fit_downgraded": [],
+   "ignored_fields": [],
+   "asks": [
+    {
+     "kind": "records",
+     "quote": "Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff",
+     "ids": [
+      "ab-test_01",
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04",
+      "secondary-report_04"
+     ]
+    },
+    {
+     "kind": "test",
+     "quote": "propose a single opening-shot test with a timestamp"
+    },
+    {
+     "kind": "timestamp",
+     "quote": "with a timestamp",
+     "ids": [
+      "video-segment_02"
+     ]
+    }
+   ]
+  },
+  "replayed_calls": 1,
+  "seconds": 20.0,
+  "model": "claude-opus-5-5",
+  "usage": {
+   "calls": 3,
+   "replayed": 0,
+   "input_tokens": 6,
+   "output_tokens": 2293,
+   "cache_read": 31648,
+   "cache_write": 8581,
+   "usd": 0.0951
+  },
+  "replayed_usage": {
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 4,
+   "output_tokens": 51,
+   "cache_read": 0,
+   "cache_write": 7960,
+   "usd": 0.0408
+  },
+  "usd": 0.0951
+ }
+}

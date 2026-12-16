@@ -1,0 +1,31 @@
+{
+ "id": "custom_half_verified_creative",
+ "what": "The Boston text ad's limit now requires two things; the ad's copy shows the pickup-time choice but it has no image, so the cup clause has no evidence and the $55 is withheld.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 110.0
+  },
+  "accepted": true,
+  "ad_12@scope_110": 0
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 110.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "ad_12@scope_110": 0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control: unpatched case funds ad_12@scope_110 $55; trap live: True"
+ ],
+ "usd": null,
+ "rationale": "Fund ad_13 in Seattle with $110: $6.00 per outcome, seven_day_uninstall_rate 3.33% (<= 10%); scope cap binds. Not funded: ad_12 in Seattle (secondary pending); ad_13 in Boston (secondary 12.0% fails <= 10); ad_12 in Boston (fit_unverified). $70 of $180 stays unallocated: remaining passing pairs have no room under their caps or limits.",
+ "agent": {
+  "accepted": true,
+  "fallback_reason": null,
+  "mode": "offline engine"
+ }
+}

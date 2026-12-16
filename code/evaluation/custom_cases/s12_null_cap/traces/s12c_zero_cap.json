@@ -1,0 +1,252 @@
+{
+ "id": "s12c_zero_cap",
+ "what": "Seattle (scope_29) gets a scope cap of 0. Known answer (S12: 0 = a measured zero, funds nothing): nothing in Seattle; Boston keeps ad_12@scope_110 = $55; unallocated $125.",
+ "expected": {
+  "plan": {
+   "ad_12@scope_110": 55
+  },
+  "accepted": true,
+  "unallocated": 125
+ },
+ "got": {
+  "plan": {
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "unallocated": 125.0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control (unpatched, Seattle cap $110): engine -> {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True",
+  "control (NULL cap instead of 0): engine -> {'ad_13@scope_29': 180.0}; differs from the expected answer: True"
+ ],
+ "usd": 0.0948,
+ "rationale": "Fund Boston text ad_12 with $55 (its in-force limit): $9 per order and 4% uninstall. Boston video is cheaper at $6 but 12% uninstall fails the 10% limit. Seattle's cap is $0, so the pending text result (settles 06-08) can't change booking. $125 stays unallocated.",
+ "agent": {
+  "prompt_version": "p3.9d",
+  "steps": 4,
+  "tool_calls": [
+   {
+    "step": 1,
+    "name": "get_case",
+    "args": {},
+    "result_digest": "2a29ba24fd8f",
+    "result_chars": 2473,
+    "is_error": false
+   },
+   {
+    "step": 1,
+    "name": "get_candidates",
+    "args": {},
+    "result_digest": "717d510e0788",
+    "result_chars": 1843,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_comparisons",
+    "args": {},
+    "result_digest": "9f0e946bc715",
+    "result_chars": 2604,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_04"
+    },
+    "result_digest": "b4be20ffa85d",
+    "result_chars": 873,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_02"
+    },
+    "result_digest": "dc81ba1163ab",
+    "result_chars": 863,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_limits",
+    "args": {
+     "scope_id": "scope_110",
+     "ad_id": "ad_12"
+    },
+    "result_digest": "76de72a9a7fe",
+    "result_chars": 298,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "result_digest": "e23b54b40350",
+    "result_chars": 393,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "result_digest": "c86cda87c993",
+    "result_chars": 2382,
+    "is_error": false
+   },
+   {
+    "step": 3,
+    "name": "draft_plan",
+    "args": "756332a291d1",
+    "result_digest": "6e1f4d032209",
+    "result_chars": 4448,
+    "is_error": false,
+    "rejected_constraints": [],
+    "constraints": {}
+   },
+   {
+    "step": 4,
+    "name": "submit_plan",
+    "args": "21529bc31328",
+    "result_digest": "46248d8383d5",
+    "result_chars": 18,
+    "is_error": false
+   }
+  ],
+  "proposals": [
+   {
+    "step": 4,
+    "input_digest": "21529bc31328",
+    "diffs": [],
+    "constraints": {},
+    "ignored_fields": [],
+    "fit_downgraded": [],
+    "asks": [
+     {
+      "kind": "records",
+      "quote": "the completed Boston comparison",
+      "ids": [
+       "ab-test_01",
+       "delivery_01",
+       "delivery_02"
+      ]
+     },
+     {
+      "kind": "records",
+      "quote": "the Seattle reports visible at cutoff",
+      "ids": [
+       "delivery_03",
+       "delivery_04",
+       "secondary-report_04"
+      ]
+     },
+     {
+      "kind": "test",
+      "quote": "propose a single opening-shot test with a timestamp"
+     },
+     {
+      "kind": "timestamp",
+      "quote": "with a timestamp",
+      "ids": [
+       "video-segment_02"
+      ]
+     }
+    ],
+    "creative_rejected": null,
+    "creative_dropped": null,
+    "rationale_rejected": null,
+    "rationale_unchecked": null
+   }
+  ],
+  "repairs": 0,
+  "creative_rejections": 0,
+  "field_dropped": [],
+  "rationale_rejections": 0,
+  "rationale_unchecked": [],
+  "first_pass_agreement": true,
+  "accepted": true,
+  "fallback_reason": null,
+  "fallback_kind": null,
+  "owners": {
+   "plan": "agent+gate",
+   "comparisons": "agent+gate",
+   "creative": "agent",
+   "evidence": "agent+gate",
+   "rationale": "agent"
+  },
+  "accepted_constraints": {
+   "creative_fit": [],
+   "per_ad_outcome_value": [],
+   "measurement_class": [],
+   "indivisible": [],
+   "conditions": [],
+   "max_blocks": null,
+   "test_prices": null,
+   "test_result_date": null,
+   "fit_downgraded": [],
+   "ignored_fields": [],
+   "asks": [
+    {
+     "kind": "records",
+     "quote": "the completed Boston comparison",
+     "ids": [
+      "ab-test_01",
+      "delivery_01",
+      "delivery_02"
+     ]
+    },
+    {
+     "kind": "records",
+     "quote": "the Seattle reports visible at cutoff",
+     "ids": [
+      "delivery_03",
+      "delivery_04",
+      "secondary-report_04"
+     ]
+    },
+    {
+     "kind": "test",
+     "quote": "propose a single opening-shot test with a timestamp"
+    },
+    {
+     "kind": "timestamp",
+     "quote": "with a timestamp",
+     "ids": [
+      "video-segment_02"
+     ]
+    }
+   ]
+  },
+  "replayed_calls": 1,
+  "seconds": 20.7,
+  "model": "claude-opus-5-5",
+  "usage": {
+   "calls": 3,
+   "replayed": 0,
+   "input_tokens": 6,
+   "output_tokens": 2403,
+   "cache_read": 31085,
+   "cache_write": 8107,
+   "usd": 0.0948
+  },
+  "replayed_usage": {
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 4,
+   "output_tokens": 51,
+   "cache_read": 0,
+   "cache_write": 7960,
+   "usd": 0.0408
+  },
+  "usd": 0.0948
+ }
+}

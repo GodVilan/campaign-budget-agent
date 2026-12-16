@@ -1,0 +1,20 @@
+.env
+__pycache__/
+.DS_Store
+.venv/
+.pytest_cache/
+.cache/
+scratch/
+runs/
+code/traces/
+output.csv
+*.zip
+
+# HackerRank challenge materials and submission artifacts: kept locally, not published
+dataset/
+problem_statement.md
+AGENTS.md
+CLAUDE.md
+log.txt
+chat_transcript/
+agent-trace/

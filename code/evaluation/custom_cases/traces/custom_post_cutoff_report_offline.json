@@ -1,0 +1,34 @@
+{
+ "id": "custom_post_cutoff_report",
+ "what": "A corrected uninstall report for the cheaper Boston video (1 in 25, which would pass the 10% limit), published the day after as_of, must not be used or cited.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 110.0,
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "not_cited": [
+   "secondary-report_9001"
+  ]
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 110.0,
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "fallback": null
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control: engine with as_of 2026-06-06 -> {'ad_13@scope_29': 110.0, 'ad_13@scope_110': 70.0} (cutoff plan {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}); trap live: True"
+ ],
+ "usd": null,
+ "rationale": "Fund ad_13 in Seattle with $110: $6.00 per outcome, seven_day_uninstall_rate 3.33% (<= 10%); scope cap binds. Fund ad_12 in Boston with $55: $9.00 per outcome, seven_day_uninstall_rate 4% (<= 10%); ad limit binds. Not funded: ad_12 in Seattle (secondary pending); ad_13 in Boston (secondary 12.0% fails <= 10). $15 of $180 stays unallocated: remaining passing pairs have no room under their caps or limits.",
+ "agent": {
+  "accepted": true,
+  "fallback_reason": null,
+  "mode": "offline engine"
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "id": "custom_half_verified_creative",
+ "what": "The Boston text ad's limit now requires two things; the ad's copy shows the pickup-time choice but it has no image, so the cup clause has no evidence and the $55 is withheld.",
+ "expected": {
+  "plan": {
+   "ad_13@scope_29": 110.0
+  },
+  "accepted": true,
+  "ad_12@scope_110": 0
+ },
+ "got": {
+  "plan": {
+   "ad_13@scope_29": 110.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "ad_12@scope_110": 0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control: unpatched case funds ad_12@scope_110 $55; trap live: True"
+ ],
+ "usd": 0.1014,
+ "rationale": "$110 goes to the ad_13 Seattle video ($6 per order, 3.33% uninstall); $70 stays unspent. The Boston video fails the limit at 12%. The Boston text ad can't show the required cup. The Seattle text uninstall result settles 2026-06-08, after the deadline, so it can't count today.",
+ "agent": {
+  "prompt_version": "p3.9d",
+  "steps": 4,
+  "tool_calls": [
+   {
+    "step": 1,
+    "name": "get_case",
+    "args": {},
+    "result_digest": "b67c586b74f6",
+    "result_chars": 2477,
+    "is_error": false
+   },
+   {
+    "step": 1,
+    "name": "get_candidates",
+    "args": {},
+    "result_digest": "15d62eb8508b",
+    "result_chars": 1845,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_limits",
+    "args": {
+     "scope_id": "scope_110",
+     "ad_id": "ad_12"
+    },
+    "result_digest": "2652000bcbdc",
+    "result_chars": 389,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "result_digest": "e23b54b40350",
+    "result_chars": 393,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "result_digest": "c86cda87c993",
+    "result_chars": 2382,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_comparisons",
+    "args": {},
+    "result_digest": "9f0e946bc715",
+    "result_chars": 2604,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_04"
+    },
+    "result_digest": "b4be20ffa85d",
+    "result_chars": 873,
+    "is_error": false
+   },
+   {
+    "step": 2,
+    "name": "get_reports",
+    "args": {
+     "delivery_id": "delivery_03"
+    },
+    "result_digest": "46903b3c4db4",
+    "result_chars": 863,
+    "is_error": false
+   },
+   {
+    "step": 3,
+    "name": "draft_plan",
+    "args": "425bbedcce6d",
+    "result_digest": "05e4ed359106",
+    "result_chars": 4571,
+    "is_error": false,
+    "rejected_constraints": [],
+    "constraints": {
+     "creative_fit": [
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_110",
+       "fit": false,
+       "quote": "The creative must show the pickup-time choice and must show a cup with the Starbucks logo.",
+       "source_id": "ad-limit_01"
+      }
+     ],
+     "conditions": [
+      {
+       "text": "Success event is one first paid app order per new customer after ad-attributed install, fulfilled at a participating store.",
+       "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+       "source_id": "case_01"
+      }
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "name": "submit_plan",
+    "args": "336982e0a399",
+    "result_digest": "46248d8383d5",
+    "result_chars": 18,
+    "is_error": false
+   }
+  ],
+  "proposals": [
+   {
+    "step": 4,
+    "input_digest": "336982e0a399",
+    "diffs": [],
+    "constraints": {
+     "creative_fit": [
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_110",
+       "fit": false,
+       "quote": "The creative must show the pickup-time choice and must show a cup with the Starbucks logo.",
+       "source_id": "ad-limit_01"
+      }
+     ],
+     "conditions": [
+      {
+       "text": "Success event is one first paid app order per new customer after ad-attributed install, fulfilled at a participating store.",
+       "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+       "source_id": "case_01"
+      }
+     ]
+    },
+    "ignored_fields": [],
+    "fit_downgraded": [],
+    "asks": [
+     {
+      "kind": "records",
+      "quote": "Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff",
+      "ids": [
+       "ab-test_01",
+       "delivery_01",
+       "delivery_02",
+       "delivery_03",
+       "delivery_04"
+      ]
+     },
+     {
+      "kind": "test",
+      "quote": "propose a single opening-shot test with a timestamp"
+     },
+     {
+      "kind": "timestamp",
+      "quote": "with a timestamp",
+      "ids": [
+       "video-segment_01",
+       "video-segment_02"
+      ]
+     }
+    ],
+    "creative_rejected": null,
+    "creative_dropped": null,
+    "rationale_rejected": null,
+    "rationale_unchecked": null
+   }
+  ],
+  "repairs": 0,
+  "creative_rejections": 0,
+  "field_dropped": [],
+  "rationale_rejections": 0,
+  "rationale_unchecked": [],
+  "first_pass_agreement": true,
+  "accepted": true,
+  "fallback_reason": null,
+  "fallback_kind": null,
+  "owners": {
+   "plan": "agent+gate",
+   "comparisons": "agent+gate",
+   "creative": "agent",
+   "evidence": "agent+gate",
+   "rationale": "agent"
+  },
+  "accepted_constraints": {
+   "creative_fit": [
+    {
+     "ad_id": "ad_12",
+     "scope_id": "scope_110",
+     "fit": false,
+     "quote": "The creative must show the pickup-time choice and must show a cup with the Starbucks logo.",
+     "source_id": "ad-limit_01"
+    }
+   ],
+   "per_ad_outcome_value": [],
+   "measurement_class": [],
+   "indivisible": [],
+   "conditions": [
+    {
+     "text": "Success event is one first paid app order per new customer after ad-attributed install, fulfilled at a participating store.",
+     "quote": "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+     "source_id": "case_01"
+    }
+   ],
+   "max_blocks": null,
+   "test_prices": null,
+   "test_result_date": null,
+   "fit_downgraded": [],
+   "ignored_fields": [],
+   "asks": [
+    {
+     "kind": "records",
+     "quote": "Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff",
+     "ids": [
+      "ab-test_01",
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ]
+    },
+    {
+     "kind": "test",
+     "quote": "propose a single opening-shot test with a timestamp"
+    },
+    {
+     "kind": "timestamp",
+     "quote": "with a timestamp",
+     "ids": [
+      "video-segment_01",
+      "video-segment_02"
+     ]
+    }
+   ]
+  },
+  "replayed_calls": 1,
+  "seconds": 23.1,
+  "model": "claude-opus-5-5",
+  "usage": {
+   "calls": 3,
+   "replayed": 0,
+   "input_tokens": 6,
+   "output_tokens": 2709,
+   "cache_read": 31191,
+   "cache_write": 8186,
+   "usd": 0.1014
+  },
+  "replayed_usage": {
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 4,
+   "output_tokens": 51,
+   "cache_read": 0,
+   "cache_write": 7960,
+   "usd": 0.0408
+  },
+  "usd": 0.1014
+ }
+}

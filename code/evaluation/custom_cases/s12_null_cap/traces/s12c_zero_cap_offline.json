@@ -1,0 +1,32 @@
+{
+ "id": "s12c_zero_cap",
+ "what": "Seattle (scope_29) gets a scope cap of 0. Known answer (S12: 0 = a measured zero, funds nothing): nothing in Seattle; Boston keeps ad_12@scope_110 = $55; unallocated $125.",
+ "expected": {
+  "plan": {
+   "ad_12@scope_110": 55
+  },
+  "accepted": true,
+  "unallocated": 125
+ },
+ "got": {
+  "plan": {
+   "ad_12@scope_110": 55.0
+  },
+  "accepted": true,
+  "fallback": null,
+  "unallocated": 125.0
+ },
+ "pass": true,
+ "failures": [],
+ "controls": [
+  "control (unpatched, Seattle cap $110): engine -> {'ad_13@scope_29': 110.0, 'ad_12@scope_110': 55.0}; differs from the expected answer: True",
+  "control (NULL cap instead of 0): engine -> {'ad_13@scope_29': 180.0}; differs from the expected answer: True"
+ ],
+ "usd": null,
+ "rationale": "Fund ad_12 in Boston with $55: $9.00 per outcome, seven_day_uninstall_rate 4% (<= 10%); ad limit binds. Not funded: ad_12 in Seattle (secondary pending); ad_13 in Boston (secondary 12.0% fails <= 10); ad_13 in Seattle (no room (scope_cap exhausted)). $125 of $180 stays unallocated: remaining passing pairs have no room under their caps or limits.",
+ "agent": {
+  "accepted": true,
+  "fallback_reason": null,
+  "mode": "offline engine"
+ }
+}
